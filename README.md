@@ -1,5 +1,7 @@
 # Sambell
 
+![Sambell logo](badge-dark.svg)
+
 Sambell is my style guide for scientific analysis, figures, and reports. Workflows include [scientific figures](skills/scientific-figures/SKILL.md) and [HTML scientific reports](skills/scientific-report/SKILL.md).
 
 ## Use Sambell
