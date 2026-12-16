@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Report title</title>
+    <style>
+/* Post styles extracted from SPTpost/styles.css. */
+
+@font-face {
+    font-family: 'Libertinus Sans';
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/libertinus-sans@5.3.0/latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Libertinus Sans';
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/libertinus-sans@5.3.0/latin-700-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Libertinus Sans';
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/libertinus-sans@5.3.0/latin-400-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --link-color: #268bd2;
+    --link-color2: rgba(121, 5, 5, 0.8);
+    --background-color: #fff;
+    --text-color: #515151;
+    --text-color-bold: #454545;
+    --text-color-faint: #919191;
+    --pager-color: #327e06;
+    --header-color: #f5f5f5;
+}
+
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    position: relative;
+
+}
+
+html, body {
+    color: var(--text-color);
+    background-color: var(--background-color);
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+html {
+    font-family: 'Libertinus Sans', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+
+    line-height: 1.2;
+}
+
+@media (min-width: 30em) {
+    html {
+        font-size: 17px;
+    }
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+a:hover, a:focus {
+    text-decoration: underline;
+}
+
+a strong {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    margin: 0 0 1rem;
+    border-radius: 1px;
+}
+
+table {
+    margin: auto 0 auto 0;
+    margin-bottom: 2rem;
+    width: 100%;
+    font-size: 85%;
+    border: 1px solid #e5e5e5;
+    border-collapse: collapse;
+}
+
+td,
+th {
+    padding: .2rem .2rem;
+    border: 1px solid #e5e5e5;
+}
+
+th {
+    text-align: center;
+}
+td{
+    text-align: center;
+}
+
+tr:first-child th {
+
+    text-align: center;
+}
+
+tbody tr:nth-child(odd) td,
+tbody tr:nth-child(odd) th {
+    background-color: var(--header-color);
+}
+
+tbody tr.table-separator th {
+    background-color: #fdfbfb;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+}
+
+h1, h2, h3, h4, h5, h6 {
+
+    margin-bottom: .5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #313131;
+    text-rendering: optimizeLegibility;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+}
+
+h3 {
+    margin-top: 0.8rem;
+    font-size: 1.2rem;
+}
+
+h4, h5, h6 {
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+strong {
+    color: #303030;
+}
+
+ul, ol, dl {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin-bottom: .5rem;
+}
+
+hr {
+    position: relative;
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #fff;
+}
+
+.noselect, .noselect * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+abbr {
+    font-size: 85%;
+    font-weight: bold;
+    color: #555;
+    text-transform: uppercase;
+}
+
+abbr[title] {
+    cursor: help;
+    border-bottom: 1px dotted #e5e5e5;
+}
+
+blockquote {
+    padding: .5rem 1rem;
+    margin: .8rem 0;
+    color: #7a7a7a;
+    border-left: .25rem solid #e5e5e5;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 30em) {
+    blockquote {
+        padding-right: 5rem;
+        padding-left: 1.25rem;
+    }
+}
+
+a[href^="#footnote"], a[href^="#fn"] {
+    display: inline-block;
+    margin-left: .1rem;
+    font-weight: bold;
+    color: var(--link-color2);
+}
+
+.footnotes {
+    margin-top: 2rem;
+    font-size: 85%;
+}
+
+.footnote-ref {
+    position: relative;
+    display: inline-block;
+}
+
+.footnote-hover {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 4px;
+    width: 23em;
+    z-index: 10;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+
+    transform: translateX(-10%);
+    top: 100%;
+    margin-top: 0;
+
+}
+
+.footnote-ref:hover .footnote-hover,
+.footnote-ref:focus-within .footnote-hover {
+    display: block;
+}
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+
+code, pre {
+    font-family: "JetBrains Mono", Menlo, monospace;
+}
+
+code {
+    padding: 0 .2em;
+    font-size: 75%;
+    color: #ce5d68;
+    background-color: #f6f6f6;
+    border-radius: 3px;
+}
+
+pre {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    text-align: left;
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 0;
+
+    color: inherit;
+    background-color: transparent;
+    text-align: left;
+}
+
+.highlight {
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    background-color: #f9f9f9;
+    border-radius: .25rem;
+}
+
+.container {
+    max-width: 50rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+footer {
+    margin-bottom: 2rem;
+}
+
+.page {
+    margin-bottom: 4em;
+}
+
+.page li + li {
+    margin-top: .25rem;
+}
+
+.page-title {
+    color: #303030;
+    margin-top: 2rem;
+}
+
+.page-date {
+    font-size: 0.8rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #9a9a9a;
+}
+
+.page-author {
+    font-size: 0.85rem;
+    margin-bottom: 0rem;
+    color: #303030;
+}
+
+.color-c0 {
+    color: #4878D0
+}
+
+.color-c1 {
+    color: #ee854a
+}
+
+.color-c2 {
+    color: #d65f5f
+}
+
+.color-c3 {
+    color: #409737
+}
+
+.color-c4 {
+    color: #B4B4B3
+}
+
+div.highlight {
+
+    align-items: center;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+
+}
+
+div.highlight p {
+    margin: 0;
+}
+
+figure {
+
+    margin: 1rem auto;
+    max-width: fit-content;
+}
+
+figure.vfig{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+figure.vfig img{
+    max-width: 60%;
+}
+figure.vfig figcaption{
+    flex: 1;
+    margin: 0;
+}
+
+figure img {
+    margin: auto;
+}
+
+figcaption {
+    margin: auto;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-color-faint);
+    width: 90%
+}
+
+figcaption .fig-num {
+    color: var(--text-color-bold);
+    font-weight: bold;
+    margin-right: 0.5em;
+}
+
+.warning:before {
+    content: "❗️";
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.question:before {
+    content: "❓️";
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.idea:before {
+    content: "💡️";
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.caveat:before {
+    content: "⚠️";
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.mjx-container a {
+  color: inherit !important;
+}
+
+mjx-container[jax="CHTML"] a {
+    color: var(--link-color) !important;
+}
+
+.mjx-svg-href{
+    fill: var(--link-color) !important;
+    stroke: var(--link-color) !important;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+    max-width: 100%;
+    overflow: auto;
+}
+
+.referecence-item{
+    font-size: 0.9rem;
+}
+
+.pager {
+
+    border: 1px solid #e5e5e5;
+    padding: 0.5em;
+    margin: 1rem auto;
+}
+
+.pager-h {
+    display: flex;
+    justify-content: center;
+
+}
+
+.pager-h .pager-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.pager-container .selector {
+    margin: 0 0 0.2em 0;
+}
+
+.pager-container .selector-items {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.pager-container .selector span {
+    position: relative;
+
+}
+
+.pager-container .selector input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.pager-container .selector label {
+    padding: 0 .2em;
+    margin: 0.1em 0.4em 0 0;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    border: 2px solid transparent;
+    border-radius: 0.2em;
+}
+
+.pager-container .selector input[type="radio"]:checked + label {
+    background-color: var(--pager-color);
+    color: white;
+}
+
+.pager-container .selector span:hover input[type="radio"] + label,
+.pager-container .selector input[type="radio"]:focus-visible + label {
+    border: 2px solid var(--pager-color);
+}
+
+.pager-container .selector-title {
+    margin: 0 0 0 0;
+    display: block;
+    font-weight: bold;
+    background-color: var(--header-color);
+}
+
+.content-viewer {
+    position: fixed;
+    top: 20px;
+    left: calc(50% + 25rem - 0.5rem);
+    max-height: 100vh;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    max-width: 15rem;
+    z-index: 1000;
+}
+
+.viewer-title {
+    margin: 0 0 10px 0;
+    font-size: 0.8em;
+    color: #868686;
+    font-weight: lighter;
+    text-align: left;
+    padding: 0 0 0 1em;
+}
+
+.viewer-list {
+    list-style: none;
+    padding: 0 0 0 1rem;
+    margin: 0;
+    border-left: 1px solid #e5e5e5;
+}
+
+.viewer-list li {
+    margin: 5px 0;
+}
+
+.viewer-list li.h3 {
+    margin-left: 1em;
+}
+
+.viewer-list a {
+    text-decoration: none;
+    color: var(--text-color-faint);
+    cursor: pointer;
+}
+
+.viewer-list a.active {
+    color: var(--link-color);
+}
+
+.viewer-list a:hover {
+    color: var(--link-color-faint);
+}
+
+@media (max-width: 80rem) {
+    .content-viewer {
+        display: none;
+    }
+}
+
+@media (max-width: 30em) {
+    .pager-h {
+        flex-direction: column;
+    }
+}
+    </style>
+    <script>
+// Section-local figure selectors adapted from SPTpost/pager.js.
+
+class Pager {
+    constructor(containerId, imagePath, values, caption = "", labels = values, selectorNames = {}) {
+        const container = document.getElementById(containerId);
+        const selectors = document.createElement("div");
+        selectors.className = "pager-container noselect";
+        const figure = document.createElement("figure");
+        figure.id = `${containerId}img`;
+        const image = document.createElement("img");
+        image.alt = caption;
+        const description = document.createElement("figcaption");
+        description.textContent = caption;
+        figure.append(image, description);
+
+        const entries = Object.entries(values);
+        const selected = entries.map(([, options]) => options[0]);
+        const updateImage = () => { image.src = imagePath(...selected); };
+
+        entries.forEach(([name, options], groupIndex) => {
+            const selector = document.createElement("div");
+            selector.className = "selector";
+            const heading = document.createElement("span");
+            heading.className = "selector-title";
+            heading.textContent = selectorNames[name] || name;
+            heading.id = `${containerId}-${name}-label`;
+            const buttons = document.createElement("div");
+            buttons.className = "selector-items";
+            buttons.setAttribute("role", "radiogroup");
+            buttons.setAttribute("aria-labelledby", heading.id);
+
+            options.forEach((value, index) => {
+                const item = document.createElement("span");
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.name = `${containerId}-${name}`;
+                input.id = `${input.name}-${index}`;
+                input.value = value;
+                input.checked = index === 0;
+                input.addEventListener("change", () => {
+                    selected[groupIndex] = value;
+                    updateImage();
+                });
+
+                const label = document.createElement("label");
+                label.htmlFor = input.id;
+                label.textContent = labels[name]?.[index] ?? value;
+                item.append(input, label);
+                buttons.append(item);
+            });
+            selector.append(heading, buttons);
+            selectors.append(selector);
+        });
+
+        if (container.classList.contains("pager-v")) {
+            container.append(figure, selectors);
+        } else {
+            container.append(selectors, figure);
+        }
+        updateImage();
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="container content">
+        <main>
+            <article class="page">
+                <h1 id="top" class="page-title">Report title</h1>
+                <!-- For AI-generated content, fill in the agent name and the date this version was prepared. -->
+                <p class="page-author">Agent name (AI agent)</p>
+                <p class="page-date">Report date</p>
+
+                <h2 id="summary">Summary</h2>
+                <!-- Lead with the main finding. Add sections and references as needed. -->
+
+                <div class="footnotes" id="footnotes"></div>
+            </article>
+        </main>
+        <footer class="footer"><small><a href="#top">Back to top</a></small></footer>
+    </div>
+    <script>
+// Post helpers adapted from SPTpost/dynamic.js.
+
+function buildFigures(article) {
+    article.querySelectorAll("figure").forEach((figure, index) => {
+        const label = `Fig ${index + 1}`;
+        const caption = figure.querySelector("figcaption");
+        if (caption) {
+            const number = document.createElement("span");
+            number.className = "fig-num";
+            number.textContent = label;
+            caption.prepend(number);
+        }
+
+        if (!figure.id) return;
+        article.querySelectorAll(`a[href="#${CSS.escape(figure.id)}"]`).forEach(link => {
+            if (!link.textContent.trim()) link.textContent = label;
+        });
+    });
+}
+
+function buildFootnotes(article) {
+    const container = article.querySelector("#footnotes");
+    if (!container) return;
+
+    article.querySelectorAll(".footnote-ref[data-footnote]").forEach((reference, index) => {
+        const number = index + 1;
+        const marker = document.createElement("a");
+        marker.id = `fn-${number}`;
+        marker.href = `#footnote-${number}`;
+        marker.textContent = `[${number}]`;
+
+        const preview = document.createElement("span");
+        preview.className = "footnote-hover";
+        preview.textContent = reference.dataset.footnote;
+        reference.append(marker, preview);
+
+        const entry = document.createElement("p");
+        const backLink = document.createElement("a");
+        backLink.id = `footnote-${number}`;
+        backLink.href = `#${marker.id}`;
+        backLink.textContent = marker.textContent;
+        entry.append(backLink, ` ${reference.dataset.footnote}`);
+        container.append(entry);
+    });
+}
+
+function buildReferences(article) {
+    const list = article.querySelector("#references + ul");
+    if (!list) return;
+
+    const references = new Map();
+    list.querySelectorAll("a[id][href]").forEach(link => references.set(link.id, link));
+    article.querySelectorAll('a.ref[href^="#"]').forEach(link => {
+        const target = references.get(link.getAttribute("href").slice(1));
+        if (!target) return;
+
+        const href = target.getAttribute("href");
+        const fragment = link.dataset.url?.trim().replace(/^#/, "");
+        const label = target.dataset.text || target.textContent.trim();
+        const suffix = link.textContent.trim();
+        link.setAttribute("href", fragment ? `${href.split("#", 1)[0]}#${fragment}` : href);
+        link.textContent = suffix ? `${label} [${suffix}]` : label;
+    });
+}
+
+function buildContents(article) {
+    const headings = [...article.querySelectorAll("h2[id], h3[id]")];
+    if (headings.length < 2) return;
+
+    const contents = document.createElement("nav");
+    contents.className = "content-viewer";
+    contents.setAttribute("aria-label", "Contents");
+    const title = document.createElement("p");
+    title.className = "viewer-title";
+    title.textContent = "CONTENT";
+    const list = document.createElement("ul");
+    list.className = "viewer-list";
+
+    const links = headings.map(heading => {
+        const item = document.createElement("li");
+        item.className = heading.tagName.toLowerCase();
+        const link = document.createElement("a");
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent.trim();
+        item.append(link);
+        list.append(item);
+        return link;
+    });
+
+    contents.append(title, list);
+    document.body.append(contents);
+
+    function updateActiveSection() {
+        const activeIndex = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 20);
+        links.forEach((link, index) => link.classList.toggle("active", index === activeIndex));
+    }
+
+    document.addEventListener("scroll", updateActiveSection, {passive: true});
+    updateActiveSection();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const article = document.querySelector("article.page");
+    if (!article) return;
+    buildFigures(article);
+    buildFootnotes(article);
+    buildReferences(article);
+    buildContents(article);
+});
+    </script>
+</body>
+</html>

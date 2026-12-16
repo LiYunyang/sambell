@@ -1,0 +1,62 @@
+# Figure
+figure.figsize: 3.35, 2.3
+figure.dpi: 144
+
+# Typography
+text.usetex: False
+font.family: serif
+mathtext.fontset: stix
+font.serif: STIXGeneral
+font.weight: normal
+font.size: 8
+axes.formatter.use_mathtext: True
+
+axes.labelsize: 10
+axes.titlesize: 10
+legend.fontsize: 8
+xtick.labelsize: 8
+ytick.labelsize: 8
+
+# Axes
+axes.linewidth: 0.8
+axes.labelpad: 4
+axes.axisbelow: False
+
+# Ticks
+xtick.direction: in
+ytick.direction: in
+
+xtick.top: False
+ytick.right: False
+
+xtick.major.size: 2.3
+xtick.minor.size: 1.3
+xtick.major.width: 0.8
+xtick.minor.width: 0.6
+
+ytick.major.size: 2.3
+ytick.minor.size: 1.3
+ytick.major.width: 0.8
+ytick.minor.width: 0.6
+
+# Lines and markers
+lines.linewidth: 1
+lines.markersize: 4
+
+# Legend
+legend.frameon: False
+legend.handlelength: 1.8
+legend.borderaxespad: 0.5
+
+# Error bars
+errorbar.capsize: 2
+
+# Save
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.03
+savefig.format: pdf
+
+# Color cycle
+# axes.prop_cycle: cycler('color', ['26577C', 'D98A45', 'AE445A', '4F6F52', '8E6C88', 'FACC70', 'CE7093', '398A91', '6667A8'])
+axes.prop_cycle: cycler('color', ['26577C', 'E99C55',  'AE445A', '4F6F52', '8E6C88', 'F0BE55','CE7093', '398A91', '6667A8'])
