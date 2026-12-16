@@ -5,7 +5,7 @@ description: Prepare, revise, or deliver scientific reports, analysis notes, and
 
 # Scientific reports
 
-Put the main result in the summary. Include enough information about the inputs, comparison, and checks for the intended reader to interpret and reproduce the result. Use the supplied results and distinguish observations from interpretations.
+Follow the [scientific writing guide](references/writing-style.md) for PDF and HTML reports. Use the supplied results and include enough detail for the intended reader to check or reproduce the comparison.
 
 ## Deliverables
 
