@@ -2,12 +2,18 @@
 
 Write for collaborators familiar with the analysis. Give them the context they need for this run and link to earlier work for inherited methods or setup.
 
+## Mathematical notation
+
+Use LaTeX for every equation and mathematical expression in HTML and PDF reports. Write Greek letters and mathematical symbols with ASCII LaTeX commands inside math delimiters, even for single symbols in prose, headings, captions, or tables. Examples include `$\ell$`, `$\Omega_\mathrm{m}$`, `$\sigma(r)$`, `$\pm$`, `$\times$`, `$\leq$`, and `$\rightarrow$`.
+
 ## Structure the report around the result
 
 - Open with the main finding or, for an exploratory note, the question being tested. For a follow-up, name the baseline, the change, and the settings held fixed that matter to the comparison.
 - State the direction and size of a change with its units, uncertainty, and relevant conditions. Use exact configuration names, simulation counts, or selection cuts when they help the reader reproduce the check or interpret the result.
 - Put each figure, table, or equation near the claim it supports. Use the caption to identify the plotted quantities, cases, and visual encodings. Use the prose to say what changed and why it matters.
 - Distinguish measurements from proposed explanations. Put assumptions and limitations beside the claim they qualify. End with the decision, unresolved question, or concrete next check when the analysis calls for one.
+
+
 
 ## Use plain, precise scientific language
 

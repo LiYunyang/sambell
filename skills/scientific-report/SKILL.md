@@ -7,21 +7,14 @@ description: Prepare, revise, or deliver scientific reports, analysis notes, and
 
 Follow the [scientific writing guide](references/writing-style.md) for PDF and HTML reports. Use the supplied results and include enough detail for the intended reader to check or reproduce the comparison.
 
+**Use LaTeX for all mathematical notation in HTML and PDF reports.** This includes individual Greek letters and mathematical symbols in text, headings, captions, and tables. Write them with ASCII LaTeX commands in math mode.
+
 ## Deliverables
 
-Keep final data products in the analysis directory and present the versioned reports in its `report/` subdirectory.
+Follow the [analysis workspace policy](../scientific-analysis/references/workspace.md) for report directories and shared figure files.
 
-```text
-A/
-├── out.npz
-└── report/
-    ├── v1.html
-    ├── v1.pdf
-    └── v2.pdf
-```
-
-- Keep plot-generation scripts, intermediate plots, and build files in the analysis workspace. Reuse the same source assets across iterations and create only the requested final `.pdf` or `.html` for each revision. Give each new report a clear version tag and retain earlier versions.
-- Deliver HTML as a single file by default, with the CSS, report scripts, and final figures embedded so the page can be shared on its own. The template loads Libertinus Sans online. If an HTML report is deliberately delivered with separate assets, share a single `report/assets/` directory across versions and preserve earlier reports' links.
+- Write the plots each report uses to `report/fig/` and rerun the evolving scripts in `code/` for each revision. Create only the requested final `.pdf` or `.html` for each revision. Give each new report a clear version tag and retain earlier versions.
+- Deliver HTML as a single file by default, with the CSS, report scripts, and final figures embedded so the page can be shared on its own. The template loads Libertinus Sans online. If an HTML report is deliberately delivered with separate assets, share `report/fig/` across versions and preserve earlier reports' links.
 
 For an HTML report, follow the [HTML report guide](references/html.md) and start from [the page template](assets/html/index.html).
 

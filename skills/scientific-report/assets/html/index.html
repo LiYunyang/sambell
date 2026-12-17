@@ -606,7 +606,9 @@ mjx-container[jax="CHTML"][display="true"] {
 // Section-local figure selectors adapted from SPTpost/pager.js.
 
 class Pager {
-    constructor(containerId, imagePath, values, caption = "", labels = values, selectorNames = {}) {
+    constructor(
+        containerId, imagePath, values, caption = "", labels = values, selectorNames = {}, figureWidth = null
+    ) {
         const container = document.getElementById(containerId);
         const selectors = document.createElement("div");
         selectors.className = "pager-container noselect";
@@ -614,6 +616,13 @@ class Pager {
         figure.id = `${containerId}img`;
         const image = document.createElement("img");
         image.alt = caption;
+        if (figureWidth) {
+            figure.style.width = figureWidth;
+            figure.style.maxWidth = "100%";
+            figure.style.minWidth = "0";
+            image.style.width = "100%";
+            image.style.height = "auto";
+        }
         const description = document.createElement("figcaption");
         description.textContent = caption;
         figure.append(image, description);

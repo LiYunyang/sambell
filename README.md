@@ -2,7 +2,7 @@
 
 ![Sambell logo](badge-dark.svg)
 
-Sambell is my style guide for scientific analysis, figures, and reports. Workflows include [scientific figures](skills/scientific-figures/SKILL.md) and [HTML scientific reports](skills/scientific-report/SKILL.md).
+Sambell is my style guide for [scientific analysis](skills/scientific-analysis/SKILL.md), [scientific figures](skills/scientific-figures/SKILL.md), and [scientific reports](skills/scientific-report/SKILL.md).
 
 ## Use Sambell
 
@@ -31,4 +31,4 @@ Use `python -m pip install -e /path/to/sambell` if you want the command to point
 
 Write a short note under the relevant workflow's `references/` and link it from that workflow's `SKILL.md`. State the preference and why it helps. Short snippets can live in the note. Put reusable styles and templates in the workflow's `assets/` directory when available.
 
-Add new workflows as sibling skills, such as `skills/scientific-analysis/`. Give each `SKILL.md` a description that explains when the workflow applies.
+Add new workflows as sibling skills under `skills/`. Give each `SKILL.md` a description that explains when the workflow applies.
